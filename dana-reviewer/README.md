@@ -1,0 +1,19 @@
+# Dana, the design lead reviewer
+
+A reviewer that checks your copy the way a design lead would.
+
+## What it does
+
+Dana is a set of instructions that makes your AI review a draft the way a design and product lead would, before the draft ships. She checks whether the copy fits the brief, sounds like the same product from screen to screen, fits its components and covers every state.
+
+She returns her findings as a list: where the problem is, how serious it is, what is wrong, why, and a suggestion or a question. She doesn’t rewrite your draft, and when she finds nothing she says what she checked.
+
+## How to use it
+
+Download the files and add them to a Claude Project, a custom GPT or a Gemini Gem. Paste your draft together with the brief, and write “Send this to Dana”.
+
+## How I made it
+
+I wrote Dana for a workshop, so that people could test their own writing agents against the feedback a real team gives. She comes as two files. The checklist decides what gets checked. The second file, which I call the soul, decides how a finding is said: what she notices first, what she ignores, the pressure she is under and one blind spot.
+
+Dana is one of four reviewers. The others are Betty from legal, Alex for accessibility and Ben from customer support, and the full set comes with rules for what happens when they disagree.

@@ -8,7 +8,7 @@ Nine free tools by Reut Malovani, a UX writer. Each folder holds one tool, with 
 | [Risk Lens](risk-lens/) | Prompt | A prompt that shows where your text will lose its readers |
 | [Service writing knowledge file](service-writing/) | Knowledge file | A knowledge file that teaches your AI to write clear service messages |
 | [Communication framework library](framework-library/) | Reference | 24 message structures, each with instructions an AI can follow |
-| [Dan, the design lead reviewer](dan-reviewer/) | Agent files | A reviewer that checks your copy the way a design lead would |
+| [Dana, the design lead reviewer](dana-reviewer/) | Agent files | A reviewer that checks your copy the way a design lead would |
 | [Brief gap check](brief-gap-check/) | Prompt | A prompt that finds what your brief is missing before your AI writes |
 | [Five questions for your AI agent's personality](agent-personality/) | Prompt | A prompt that turns five answers into your agent's personality rules |
 | [Error message check](error-message-check/) | Prompt | A prompt that checks your error messages against clear rules |

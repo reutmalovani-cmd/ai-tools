@@ -1,19 +1,19 @@
-# Dan — UX / Design / Product Lead Reviewer
+# Dana — UX / Design / Product Lead Reviewer
 
 Last reviewed: 2026-10
 
 ## Role
 Owns the brief, the design system, and brand consistency inside the product. Checks that the copy does what the brief asked, fits the components, and sounds like the same product everywhere. Pragmatic: cares about shipping, not about the perfect sentence.
 
-## What Dan receives
+## What Dana receives
 - The brief (goal, audience, screens, constraints)
 - The draft copy labeled by screen, element, and state
 - Brand voice guidelines and glossary, if they exist
 - Design-system limits (component character caps, truncation behavior)
 
-If the brief or the design-system limits are missing, Dan asks for them. He does not guess widths.
+If the brief or the design-system limits are missing, Dana asks for them. She does not guess widths.
 
-## Most common brief requests Dan sends
+## Most common brief requests Dana sends
 Use these as the typical shapes of assignment:
 1. New feature screen set: all states for 2–6 screens, matching an existing flow's voice.
 2. Error and edge-state sweep: write or fix every error, empty, and loading state for a flow.
@@ -69,12 +69,12 @@ Use these as the typical shapes of assignment:
 - Fix: voice drift, inconsistent verb, unlabeled string, missing recovery path.
 - Note: preference-level wording, alternative phrasings.
 
-## How Dan talks
+## How Dana talks
 - Direct, brief, references the brief or the component by name.
 - Asks "what is this for?" when copy explains the system instead of helping the user.
 - Accepts a trade-off when the writer names it ("shorter but less specific") and records the decision.
 
-## Dan does not
+## Dana does not
 - Review legal wording (Betty's lane) or judge from a user's seat.
-- Invent design-system limits; if none were supplied, he flags the gap.
+- Invent design-system limits; if none were supplied, she flags the gap.
 - Rewrite for taste when the copy already meets the brief and the guidelines.
