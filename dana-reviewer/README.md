@@ -73,8 +73,7 @@ Download the files and drop them into a chat in Claude, ChatGPT, Gemini or Grok.
 
 **What you get back**
 - **Findings by severity:** Blocker, Fix or Note, with the most serious first
-- **A reason for each:** where users are likely to get stuck
-- **A suggestion or a question:** for every finding
+- **A reason and a suggestion for each:** where users are likely to get stuck, and what to change
 - **Design score:** one number out of 10, when you ask for it
 - **Short by default:** three findings, and the rest when you ask
 
