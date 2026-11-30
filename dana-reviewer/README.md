@@ -27,55 +27,56 @@ When you type “review this screen”, your AI answers with whatever it notices
 
 Download the files and drop them into a chat in Claude, ChatGPT, Gemini or Grok. Share a screenshot and tell her what users should be able to do on that screen. If you have no screenshot, paste the copy and she will review the words only.
 
-## What she can catch
+## What she checks
 
-**First impressions**
-- A page that doesn't say what it is within five seconds
-- A headline that sounds nice and tells you nothing
-- Too many things shouting for attention at once
-- The most important thing on the screen not standing out
+**Clarity**
+- **Five-second test:** whether the screen says what it is and what people can do on it
+- **Visual hierarchy:** whether the eye lands on the most important thing first
+- **Competing elements:** whether too many things ask for attention at once
+- **Headline:** whether it says what the page offers
 
-**Buttons and links**
-- A main button that is hard to find
-- Two buttons that look equally important, so people don't know which to press
-- A button that doesn't say what happens when you press it, such as "Click here" or "Submit"
-- Something that looks like a button and isn't one
-- A "delete" or "cancel" button that looks the same as a harmless one
+**Actions**
+- **Primary action:** whether the main button is easy to find and looks like the main one
+- **Button hierarchy:** whether main, secondary and destructive buttons look different from each other
+- **Button labels:** whether each label says what happens next
+- **Clickable or not:** whether everything that looks like a button is one
 
-**Words and pictures that disagree**
-- A headline that promises one thing and a button that offers another
-- An image that has nothing to do with the text next to it
-- A sentence that repeats what the button already says
+**Words and visuals**
+- **Message match:** whether the headline, the image and the button point to the same action
+- **Redundancy:** whether a sentence repeats what the button already says
 
-**Names and wording**
-- One thing called by three different names
-- The same action with a different verb on every screen
-- A menu label that doesn't match the title of the page it opens
-- A sentence that explains how the system works when people only need to know what they get
-- Words that try too hard, such as "Oops", "awesome" or "seamless"
-- Exclamation marks in a tool people use for work
+**Terminology**
+- **One term per concept:** whether one thing has one name everywhere
+- **One verb per action:** whether the same action uses the same verb on every screen
+- **Navigation labels:** whether each menu label matches the title of the page it opens
 
-**Text that doesn't fit**
-- A label that is too long for its button and gets cut off
-- A single word left alone on its own line
-- A pop-up message that runs to three lines when it should be one
-- Text that looks too small or too faint to read comfortably
+**Voice**
+- **Benefit before system:** whether the text says what people get, before it explains how the system works
+- **Tone:** words that try too hard, such as “Oops”, “awesome” or “seamless”
+- **Punctuation:** exclamation marks in a tool people use for work
+
+**Text fit**
+- **Character limits:** whether each label fits its button, tab or message
+- **Truncation:** text that gets cut off
+- **Orphans:** a single word left alone on its own line
+- **Readability:** text size, contrast and line length, judged by eye
 
 **Layout**
-- Things that belong together sitting far apart
-- Unrelated things sitting so close that they look connected
-- A screen that feels like it belongs to a different product from the one before it
+- **Grouping:** whether spacing keeps related things together and separates the rest
+- **Consistency:** whether the screen looks like the same product as the one before it
 
-**Places where people get stuck**
-- A form that asks for something and doesn't say why
-- An error message that says what went wrong and not what to do next
-- A screen with nothing on it yet, and no hint about how to start
-- A step where people have to guess what happens next
+**States and flows**
+- **Forms:** whether each field says why it is asked
+- **Error messages:** whether each one says what went wrong and what to do next
+- **Empty states:** whether a screen with nothing on it yet says how to start
+- **Next step:** whether it is clear what happens after each action
 
-**What she tells you about her own limits**
-- What a screenshot can't show her, such as what happens after a click or how the page looks on a phone
-- That anything about text size and contrast is judged by eye
-- That her score is her own judgment and says nothing about real users
+**What you get back**
+- **Findings by severity:** Blocker, Fix or Note, with the most serious first
+- **A reason for each:** where users are likely to get stuck
+- **A suggestion or a question:** for every finding
+- **Design score:** one number out of 10, when you ask for it
+- **Short by default:** three findings, and the rest when you ask
 
 ## How I made it
 
