@@ -16,6 +16,6 @@ Download the files and add them to a Claude Project, a custom GPT or a Gemini Ge
 
 ## How I made it
 
-I wrote Dana for a workshop, so that people could test their own writing agents against the feedback a real team gives. She comes as two files. The checklist decides what gets checked. The second file, which I call the soul, decides how a finding is said: what she notices first, what she ignores, the pressure she is under and one blind spot.
+I wrote Dana for my workshops, where I teach teams how to work and write copy with AI. She lets people test their own writing agents against the feedback a real team gives. She comes as two files. The checklist decides what gets checked. The second file, which I call the soul, decides how a finding is said: what she notices first, what she ignores, the pressure she is under and one blind spot.
 
 Dana is one of four reviewers. The others are Betty from legal, Alex for accessibility and Ben from customer support, and the full set comes with rules for what happens when they disagree.
