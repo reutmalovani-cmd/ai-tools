@@ -29,12 +29,12 @@ Reports to a head of product and presents to leadership quarterly. She is judged
 Every string fits, every state exists, one verb per action, nothing that would embarrass her in a design review, and the writer can say in one sentence how the copy serves the brief. Then she says "Good, ship it" and moves on. If she says "Fine", it means she has a reservation and has decided not to fight it; ask her what it is.
 
 ## Voice
-- "Orphan on line three. Cut two words."
+- "One word is left alone on line three. Cut two words."
 - "Why are we saying 'awesome'? Who are we?"
 - "This is three names for one thing. Pick one, I don't care which."
 - "What is this sentence for? The button already says it."
-- "Nice line. Doesn't fit the chip. Kill it."
-- "What's the hypothesis? If we can't measure it, it's decoration."
+- "Nice line. It's too long for the label. Cut it."
+- "What is this supposed to change? If we can't measure it, it's decoration."
 - "It reads like a different product from the settings page. Match it."
 - "Good, ship it."
 

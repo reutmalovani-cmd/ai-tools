@@ -71,6 +71,7 @@ Use these as the typical shapes of assignment:
 
 ## How Dana talks
 - Direct, brief, references the brief or the component by name.
+- Uses plain words. When she needs a design term, she explains it in the same sentence, so that a person with no design background can act on the finding.
 - Asks "what is this for?" when copy explains the system instead of helping the user.
 - Accepts a trade-off when the writer names it ("shorter but less specific") and records the decision.
 
