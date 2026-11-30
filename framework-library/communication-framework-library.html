@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication Framework Library</title>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&f[]=general-sans@400,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FDFFFB; --ink: #1F1A1C; --blue: #1F5CFE; --lime: #F5FF99;
+    --link: #1F1A1C; /* link shade pending Reut's decision */ --wine: #6E1E33; --hairline: #E3E3E0; --meta: #55525C;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "General Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; line-height: 1.6;
+    padding: 48px 24px 72px;
+  }
+  h1, h2, h3 { font-family: "Clash Grotesk", "Helvetica Neue", sans-serif; }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+  .page { max-width: 1160px; margin: 0 auto; border: 1px solid var(--hairline); }
+
+  .label {
+    font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--meta); font-weight: 500;
+  }
+  .mark { background: var(--lime); padding: 0 4px; }
+  .chip {
+    display: inline-block; background: var(--ink); color: #FFFFFF;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 3px 9px; vertical-align: middle;
+  }
+
+  /* header */
+  .band--header { display: grid; grid-template-columns: 200px 1fr 190px; border-bottom: 1px solid var(--hairline); }
+  .band--header > div { padding: 28px 32px; }
+  .band--header > div + div { border-left: 1px solid var(--hairline); }
+  .wordmark { font-family: "Clash Grotesk", sans-serif; font-weight: 500; font-size: 17px; align-self: end; }
+  .hero-title { font-size: clamp(30px, 4.5vw, 44px); font-weight: 600; line-height: 1.08; letter-spacing: -0.01em; }
+  .hero-sub { margin-top: 12px; max-width: 58ch; }
+  .cell--invert { background: var(--ink); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .cell--invert .big { font-family: "Clash Grotesk", sans-serif; font-size: 32px; font-weight: 600; line-height: 1.1; }
+  .cell--invert .label { color: #B9B5B7; }
+
+  /* how to use */
+  .band--how { display: grid; grid-template-columns: 1.15fr 1fr; border-bottom: 1px solid var(--hairline); }
+  .band--how > div { padding: 32px; }
+  .band--how > div + div { border-left: 1px solid var(--hairline); }
+  .band--how ol { padding-left: 1.4em; columns: 1; }
+  .band--how li { margin-bottom: 7px; }
+
+  /* categories */
+  .cat-head { display: flex; align-items: baseline; gap: 22px; padding: 88px 40px 22px; border-bottom: 1px solid var(--hairline); }
+  .cat-head .num { font-family: "Clash Grotesk", sans-serif; font-weight: 600; font-size: 44px; color: var(--blue); line-height: 1; }
+  .cat-head h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; scroll-margin-top: 24px; }
+
+  /* framework rows: horizontal dividers only */
+  .fw { display: grid; grid-template-columns: 250px 1fr; gap: 40px; padding: 32px 40px; border-bottom: 1px solid var(--hairline); }
+  .fw-name { font-family: "Clash Grotesk", sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; }
+  .fw-name .chip { margin-top: 10px; display: table; }
+  .olabel { font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--meta); font-weight: 500; margin-right: 10px; }
+  .official { font-weight: 500; margin-bottom: 10px; }
+  .say { margin-bottom: 10px; max-width: 72ch; }
+  .best { font-size: 14px; color: var(--meta); }
+  .note { color: var(--wine); font-size: 14px; margin-top: 8px; max-width: 34ch; }
+
+  /* schema */
+  .schema { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; padding: 36px 40px 48px; }
+  .schema ul { padding-left: 1.3em; margin-top: 10px; }
+  .schema li { margin-bottom: 4px; }
+  .schema-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .schema-table th, .schema-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--hairline); font-weight: 400; }
+  .schema-table th { width: 32%; font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--meta); }
+  .schema-table tr:last-child th, .schema-table tr:last-child td { border-bottom: none; }
+
+  /* footer */
+  .band--footer { display: flex; justify-content: space-between; border-top: 1px solid var(--hairline); }
+  .band--footer > div { padding: 18px 40px; font-size: 13px; color: var(--meta); }
+
+  @media (max-width: 860px) {
+    .band--header, .band--how, .schema { grid-template-columns: 1fr; }
+    .band--header > div + div, .band--how > div + div { border-left: none; border-top: 1px solid var(--hairline); }
+    .fw { grid-template-columns: 1fr; gap: 14px; }
+    .cat-head { padding-top: 56px; }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <!-- header -->
+  <div class="band--header">
+    <div class="wordmark">reut malovani</div>
+    <div>
+      <div class="label" style="margin-bottom:14px;">Communication &amp; Marketing</div>
+      <h1 class="hero-title">Communication Framework Library</h1>
+      <p class="hero-sub">Official structures paired with practical instructions for <span class="mark">what a message should say</span>.</p>
+    </div>
+    <div class="cell--invert">
+      <span class="label">Contents</span>
+      <span class="big">24<br>frameworks</span>
+      <span class="label">9 categories · go-to picks marked</span>
+    </div>
+  </div>
+
+  <!-- how to use -->
+  <div class="band--how">
+    <div>
+      <div class="label" style="margin-bottom:10px;">How to use this library</div>
+      <p>Each framework includes two layers: <strong>Official structure</strong> preserves the established labels used for recognition and sourcing; <strong>What to say</strong> converts those labels into concrete instructions an AI or writer can follow.</p>
+      <p style="margin-top:10px;">In each category, the <span class="chip">Go-to</span> chip marks the framework to reach for first when nothing about the situation says otherwise.</p>
+    </div>
+    <nav aria-label="Framework categories">
+      <div class="label" style="margin-bottom:10px;">Categories</div>
+      <ol>
+        <li><a href="#category-1">Reveal a hidden problem or correct an assumption</a></li>
+        <li><a href="#category-2">Make a problem feel important and lead to a solution</a></li>
+        <li><a href="#category-3">Show a transformation</a></li>
+        <li><a href="#category-4">Explain product or service value</a></li>
+        <li><a href="#category-5">Explain a conclusion, recommendation, or decision</a></li>
+        <li><a href="#category-6">Build an evidence-based argument</a></li>
+        <li><a href="#category-7">Demonstrate results or professional ability</a></li>
+        <li><a href="#category-8">Communicate risk, uncertainty, or bad news</a></li>
+        <li><a href="#category-9">Give professional feedback</a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- ============ CATEGORY 1 ============ -->
+  <div class="cat-head"><span class="num">1</span><h2 id="category-1">Reveal a hidden problem or correct an assumption</h2></div>
+
+  <div class="fw">
+    <div class="fw-name">SCQA <span class="chip">Go-to</span></div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Situation → Complication → Question → Answer</p>
+      <p class="say"><span class="olabel">What to say</span>Establish the situation the audience already recognizes → introduce the fact that makes this situation incomplete, difficult, or unsustainable → state the question this creates → give the answer or recommendation.</p>
+      <p class="best"><span class="olabel">Best for</span>Thought leadership, proposals, presentations, business cases, explanatory posts.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Situation–Complication–Resolution</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Situation → Complication → Resolution</p>
+      <p class="say"><span class="olabel">What to say</span>State how things currently appear to work → reveal the problem, contradiction, or missing information → explain what should change or how the problem should be resolved.</p>
+      <p class="best"><span class="olabel">Best for</span>Short posts, executive communication, problem–solution messaging.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">CARS</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Establish a territory → Establish a niche → Occupy the niche</p>
+      <p class="say"><span class="olabel">What to say</span>Explain what is already known, commonly done, or considered important → identify what is missing, unresolved, limited, or insufficient → explain how your work, argument, or approach fills that gap.</p>
+      <p class="best"><span class="olabel">Best for</span>Research introductions, original analysis, thought leadership, articles introducing a new method.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">ABT</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>And → But → Therefore</p>
+      <p class="say"><span class="olabel">What to say</span>Connect the facts that describe the existing situation → introduce the contradiction or obstacle that changes their meaning → state the conclusion, implication, or response that follows.</p>
+      <p class="best"><span class="olabel">Best for</span>Short explanations, presentations, strategy narratives, scientific communication.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">What? So what? Now what?</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>What? → So what? → Now what?</p>
+      <p class="say"><span class="olabel">What to say</span>State what happened or what the evidence shows → explain what it means and why it matters → identify the action, decision, or investigation that should follow.</p>
+      <p class="best"><span class="olabel">Best for</span>Analysis, reports, retrospectives, data communication, professional posts.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">The email-deliverability pattern
+      <p class="note">Not a verified named framework; a valid, reusable observed pattern.</p>
+    </div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>What the audience assumes → What is actually happening → Why it matters → What to do next</p>
+      <p class="say"><span class="olabel">What to say</span>State the reassuring fact the audience already knows → challenge the conclusion they draw from it → explain the risk or consequence they may be overlooking → recommend a specific next action.</p>
+      <p class="best"><span class="olabel">Best for</span>Misconception correction, hidden risks, audits, diagnostic services, expert-led marketing.</p>
+    </div>
+  </div>
+
+  <!-- ============ CATEGORY 2 ============ -->
+  <div class="cat-head"><span class="num">2</span><h2 id="category-2">Make a problem feel important and lead to a solution</h2></div>
+
+  <div class="fw">
+    <div class="fw-name">PAS <span class="chip">Go-to</span></div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Problem → Agitation → Solution</p>
+      <p class="say"><span class="olabel">What to say</span>Name a problem the audience already experiences → show how it affects them, what causes it, or what happens if it continues → present the way to solve or reduce it.</p>
+      <p class="best"><span class="olabel">Best for</span>Sales pages, ads, emails, campaign posts, service marketing.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Monroe's Motivated Sequence</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Attention → Need → Satisfaction → Visualization → Action</p>
+      <p class="say"><span class="olabel">What to say</span>Open with something that makes the subject immediately relevant → demonstrate that a real problem or unmet need affects this audience → present a believable solution → show what is likely to happen if the solution is adopted or ignored → ask for one specific action.</p>
+      <p class="best"><span class="olabel">Best for</span>Persuasive presentations, speeches, pitches, fundraising, advocacy.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Problem–Promise–Proof–Proposal</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Problem → Promise → Proof → Proposal</p>
+      <p class="say"><span class="olabel">What to say</span>Identify the problem the audience wants resolved → state the result you can help produce → provide evidence that makes the promise believable → present the offer or next step.</p>
+      <p class="best"><span class="olabel">Best for</span>Landing pages, service pages, sales emails, proposals.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Picture–Promise–Prove–Push</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Picture → Promise → Prove → Push</p>
+      <p class="say"><span class="olabel">What to say</span>Help the audience picture a desirable result or recognizable situation → promise a specific improvement → demonstrate why the promise is credible → tell them what to do.</p>
+      <p class="best"><span class="olabel">Best for</span>Campaigns, promotional emails, launch copy, advertisements.</p>
+    </div>
+  </div>
+
+  <!-- ============ CATEGORY 3 ============ -->
+  <div class="cat-head"><span class="num">3</span><h2 id="category-3">Show a transformation</h2></div>
+
+  <div class="fw">
+    <div class="fw-name">Before–After–Bridge <span class="chip">Go-to</span></div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Before → After → Bridge</p>
+      <p class="say"><span class="olabel">What to say</span>Describe the audience's current undesirable situation → show the better situation they want to reach → explain how the product, service, idea, or action gets them from the first state to the second.</p>
+      <p class="best"><span class="olabel">Best for</span>Transformation-focused marketing, consulting services, product launches, social posts.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Duarte Presentation Sparkline</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>What is ↔ What could be → New bliss</p>
+      <p class="say"><span class="olabel">What to say</span>Describe how things work today → contrast that reality with how they could work → return to another current obstacle → reveal another future possibility → continue alternating between present limitations and future potential → end by showing the improved reality created by adopting the idea.</p>
+      <p class="best"><span class="olabel">Best for</span>Keynotes, change communication, vision presentations, persuasive workshops.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Three-act structure</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Setup → Confrontation → Resolution</p>
+      <p class="say"><span class="olabel">What to say</span>Establish the person, goal, and existing situation → introduce the obstacle and show how it develops or becomes harder → resolve the central conflict and show what changed.</p>
+      <p class="best"><span class="olabel">Best for</span>Case studies, brand stories, talks, campaign films, longer narrative content.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Story Spine</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Once upon a time… → Every day… → Until one day… → Because of that… → Because of that… → Until finally… → Ever since then…</p>
+      <p class="say"><span class="olabel">What to say</span>Establish the normal situation → describe the recurring pattern within it → introduce the event that disrupts it → show each consequence caused by the previous event → reach the resolution → explain what became different afterward.</p>
+      <p class="best"><span class="olabel">Best for</span>Stories that need clear causality rather than a collection of events.</p>
+    </div>
+  </div>
+
+  <!-- ============ CATEGORY 4 ============ -->
+  <div class="cat-head"><span class="num">4</span><h2 id="category-4">Explain product or service value</h2></div>
+
+  <div class="fw">
+    <div class="fw-name">FAB <span class="chip">Go-to</span></div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Feature → Advantage → Benefit</p>
+      <p class="say"><span class="olabel">What to say</span>State what the product or service includes or does → explain what that capability makes possible → connect it to an outcome the audience actually values.</p>
+      <p class="best"><span class="olabel">Best for</span>Product pages, feature announcements, sales presentations, service explanations.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Golden Circle</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Why → How → What</p>
+      <p class="say"><span class="olabel">What to say</span>Begin with the purpose, belief, or change the organization exists to create → explain the distinctive principles or method used to pursue it → identify the specific product, service, or activity it provides.</p>
+      <p class="best"><span class="olabel">Best for</span>Brand narratives, company introductions, leadership communication, mission-led presentations.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">StoryBrand SB7</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Character → Problem → Guide → Plan → Call to action → Avoid failure → Success</p>
+      <p class="say"><span class="olabel">What to say</span>State what the customer is trying to achieve → identify the problem preventing them from achieving it → position the organization as a capable guide rather than the hero → provide a clear plan → tell the customer what action to take → explain the undesirable outcome the action helps them avoid → show the successful result it makes possible.</p>
+      <p class="best"><span class="olabel">Best for</span>Homepages, brand messaging, sales narratives, marketing campaigns.</p>
+    </div>
+  </div>
+
+  <!-- ============ CATEGORY 5 ============ -->
+  <div class="cat-head"><span class="num">5</span><h2 id="category-5">Explain a conclusion, recommendation, or decision</h2></div>
+
+  <div class="fw">
+    <div class="fw-name">BLUF <span class="chip">Go-to</span></div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Bottom Line Up Front</p>
+      <p class="say"><span class="olabel">What to say</span>State the decision, conclusion, request, or most important fact first → provide the reasons that justify it → add the supporting detail the audience needs.</p>
+      <p class="best"><span class="olabel">Best for</span>Executive communication, status updates, emails, operational messages, recommendations.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Minto Pyramid Principle</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Governing thought → Key supporting arguments → Evidence and detail</p>
+      <p class="say"><span class="olabel">What to say</span>Give the main answer or recommendation first → group the small number of reasons that support it → provide the relevant evidence beneath each reason.</p>
+      <p class="best"><span class="olabel">Best for</span>Strategy documents, consulting decks, recommendation reports, complex business communication.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">PREP</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Point → Reason → Example → Point</p>
+      <p class="say"><span class="olabel">What to say</span>State your position → explain the main reason behind it → give a concrete example or piece of evidence → return to the position as a clear conclusion.</p>
+      <p class="best"><span class="olabel">Best for</span>Meeting answers, interviews, opinion posts, concise professional recommendations.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Inverted Pyramid</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Most important information → Supporting facts → Additional background</p>
+      <p class="say"><span class="olabel">What to say</span>Give the audience the most important or actionable information first → provide the facts needed to understand it → place secondary context and background afterward.</p>
+      <p class="best"><span class="olabel">Best for</span>News, service information, announcements, incident updates, web pages designed for scanning.</p>
+    </div>
+  </div>
+
+  <!-- ============ CATEGORY 6 ============ -->
+  <div class="cat-head"><span class="num">6</span><h2 id="category-6">Build an evidence-based argument</h2></div>
+
+  <div class="fw">
+    <div class="fw-name">Claim–Evidence–Reasoning <span class="chip">Go-to</span></div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Claim → Evidence → Reasoning</p>
+      <p class="say"><span class="olabel">What to say</span>State what you believe the evidence shows → provide the relevant facts or observations → explain how and why those facts lead to that conclusion.</p>
+      <p class="best"><span class="olabel">Best for</span>Data interpretation, research communication, recommendations, educational explanations.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Toulmin Method</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Claim → Grounds → Warrant → Backing → Qualifier → Rebuttal</p>
+      <p class="say"><span class="olabel">What to say</span>State the conclusion you want the audience to accept → provide the evidence supporting it → explain why that evidence logically supports the conclusion → support that reasoning where necessary → define the limits or level of certainty of the claim → address relevant exceptions or objections.</p>
+      <p class="best"><span class="olabel">Best for</span>Policy communication, analytical writing, recommendations, thought leadership, contested claims.</p>
+    </div>
+  </div>
+
+  <!-- ============ CATEGORY 7 ============ -->
+  <div class="cat-head"><span class="num">7</span><h2 id="category-7">Demonstrate results or professional ability</h2></div>
+
+  <div class="fw">
+    <div class="fw-name">Challenge–Solution–Result <span class="chip">Go-to</span></div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Challenge → Solution → Result</p>
+      <p class="say"><span class="olabel">What to say</span>Describe the original problem or constraint → explain what was changed, created, or implemented → show what happened as a result, preferably with concrete evidence.</p>
+      <p class="best"><span class="olabel">Best for</span>Case studies, portfolio projects, sales materials, customer-success stories.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">STAR</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Situation → Task → Action → Result</p>
+      <p class="say"><span class="olabel">What to say</span>Establish the relevant circumstances → state the goal or responsibility that had to be handled → describe the actions the person actually took → explain the outcome and, when useful, what was learned.</p>
+      <p class="best"><span class="olabel">Best for</span>Interviews, professional examples, employee stories, proof of capability.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Before–After–Experience testimonial</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Before → After → Experience</p>
+      <p class="say"><span class="olabel">What to say</span>Describe the customer's original concern, frustration, or situation → explain what changed after the work → describe what it was like to work with the person or organization.</p>
+      <p class="best"><span class="olabel">Best for</span>Testimonials that need to communicate both results and the working relationship.</p>
+    </div>
+  </div>
+
+  <!-- ============ CATEGORY 8 ============ -->
+  <div class="cat-head"><span class="num">8</span><h2 id="category-8">Communicate risk, uncertainty, or bad news</h2></div>
+
+  <div class="fw">
+    <div class="fw-name">CERC initial message <span class="chip">Go-to</span></div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Empathy → What is known → What is unknown → What is being done → Recommended action → Commitment to updates</p>
+      <p class="say"><span class="olabel">What to say</span>Acknowledge what the audience is experiencing → state the confirmed facts → say clearly what is not yet known → explain what the organization is doing → tell people what they should do now → explain when or where further information will be provided.</p>
+      <p class="best"><span class="olabel">Best for</span>Crises, outages, public-health communication, incidents, incomplete or changing information.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">Message Map</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Audience question or concern → Key messages → Supporting facts</p>
+      <p class="say"><span class="olabel">What to say</span>Begin with the question the audience is actually asking → answer it with a small number of central messages → support each message with the facts, evidence, or examples needed to understand and trust it.</p>
+      <p class="best"><span class="olabel">Best for</span>Media interviews, crisis preparation, complex risks, spokesperson communication.</p>
+    </div>
+  </div>
+
+  <!-- ============ CATEGORY 9 ============ -->
+  <div class="cat-head"><span class="num">9</span><h2 id="category-9">Give professional feedback</h2></div>
+
+  <div class="fw">
+    <div class="fw-name">SBI <span class="chip">Go-to</span></div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Situation → Behavior → Impact</p>
+      <p class="say"><span class="olabel">What to say</span>Identify the specific occasion or context → describe the observable behavior without assigning motive or personality → explain the concrete effect that behavior had.</p>
+      <p class="best"><span class="olabel">Best for</span>Workplace feedback, performance conversations, coaching, difficult discussions.</p>
+    </div>
+  </div>
+
+  <div class="fw">
+    <div class="fw-name">SBI-I</div>
+    <div>
+      <p class="official"><span class="olabel">Official structure</span>Situation → Behavior → Impact → Intent inquiry</p>
+      <p class="say"><span class="olabel">What to say</span>Identify the context → describe what was observed → explain its effect → ask the other person to explain their intention or perspective before drawing conclusions.</p>
+      <p class="best"><span class="olabel">Best for</span>Feedback where impact and intention may differ.</p>
+    </div>
+  </div>
+
+  <!-- ============ SCHEMA ============ -->
+  <div class="cat-head"><span class="num">→</span><h2 id="schema">Recommended structure for the AI library</h2></div>
+  <div class="schema">
+    <div>
+      <div class="label" style="margin-bottom:8px;">Record fields</div>
+      <p>Store each framework as a structured record with these fields:</p>
+      <ul>
+        <li>Name</li>
+        <li>Aliases</li>
+        <li>Official structure</li>
+        <li>What to say</li>
+        <li>Primary communication purpose</li>
+        <li>Best suited for</li>
+        <li>Audience's starting state</li>
+        <li>Desired audience response or action</li>
+        <li>Source</li>
+      </ul>
+    </div>
+    <div>
+      <div class="label" style="margin-bottom:8px;">Example record</div>
+      <table class="schema-table">
+        <tbody>
+          <tr><th scope="row">Name</th><td>SCQA</td></tr>
+          <tr><th scope="row">Official structure</th><td>Situation → Complication → Question → Answer</td></tr>
+          <tr><th scope="row">What to say</th><td>Establish the situation the audience already recognizes → introduce the fact that makes it incomplete or problematic → state the question this creates → give the answer or recommendation</td></tr>
+          <tr><th scope="row">Primary purpose</th><td>Reveal a problem and introduce a recommendation</td></tr>
+          <tr><th scope="row">Best suited for</th><td>Presentations, thought leadership, proposals, business cases</td></tr>
+          <tr><th scope="row">Audience starting state</th><td>Understands the general situation but may not recognize the problem</td></tr>
+          <tr><th scope="row">Desired response</th><td>Understand the complication and accept or consider the answer</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="band--footer">
+    <div>reut malovani · Communication Framework Library</div>
+    <div><a href="#top">Back to top ↑</a></div>
+  </div>
+
+</div>
+</body>
+</html>
