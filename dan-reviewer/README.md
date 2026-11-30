@@ -4,7 +4,7 @@ A reviewer that checks your copy the way a design lead would.
 
 ## What it does
 
-Dan is a reviewer for your AI to play: a design and product lead who reads your draft before it ships. He checks whether the copy fits the brief, sounds like the same product from screen to screen, fits its components and covers every state.
+Dan is a set of instructions that makes your AI review a draft the way a design and product lead would, before the draft ships. He checks whether the copy fits the brief, sounds like the same product from screen to screen, fits its components and covers every state.
 
 He returns his findings as a list: where the problem is, how serious it is, what is wrong, why, and a suggestion or a question. He doesn’t rewrite your draft, and when he finds nothing he says what he checked.
 
