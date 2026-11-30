@@ -1,5 +1,7 @@
 # Dana, the design lead reviewer
 
+<img src="images/dana.webp" alt="Dana, drawn as a grey tabby cat in a leopard-print sweatshirt with gold hoop earrings, looking sideways with half-closed eyes." width="160">
+
 A reviewer that checks your copy the way a design lead would.
 
 ## What it does
