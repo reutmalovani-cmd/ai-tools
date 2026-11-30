@@ -18,17 +18,9 @@ Add the attached file calico-pet.js to this project. Load it on every page with 
 
 Stella is my cat, and the screen version is modelled on her down to the pillow. ChatGPT drew her frame by frame, and Claude wrote the code that decides what she does with those frames.
 
-**The real Stella**
-
-![Stella, a white cat with calico patches and a striped tail, lying on a grey sofa with her eyes half closed.](images/pspsps-real-stella.webp)
-
-**The first pose sheet**
-
-![An early sheet of eight pixel-art poses of Stella, labelled Petting, Enough, Picked up, Knock cup, Scratch, Treat, Button and Letter.](images/pspsps-first-poses.webp)
-
-**Six frames of one action**
-
-![Six pixel-art frames of Stella sitting and reaching out with one paw. Her body stays the same and the paw moves.](images/pspsps-annoy-frames.webp)
+| <img src="images/pspsps-real-stella.webp" alt="Stella, a white cat with calico patches and a striped tail, lying on a grey sofa with her eyes half closed." width="260"> | <img src="images/pspsps-first-poses.webp" alt="An early sheet of eight pixel-art poses of Stella, labelled Petting, Enough, Picked up, Knock cup, Scratch, Treat, Button and Letter." width="260"> | <img src="images/pspsps-annoy-frames.webp" alt="Six pixel-art frames of Stella sitting and reaching out with one paw. Her body stays the same and the paw moves." width="260"> |
+|---|---|---|
+| The real Stella | The first pose sheet | Six frames of one action |
 
 My first attempt slid a single drawing across the page, which made her look cheap, more like a moving still image than a pet. A pet only reads as alive when its legs move, so every pose became its own short sequence of frames, in pixel art borrowed from the LucasArts games I love.
 
