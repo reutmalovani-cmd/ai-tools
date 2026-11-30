@@ -27,6 +27,56 @@ When you type “review this screen”, your AI answers with whatever it notices
 
 Download the files and drop them into a chat in Claude, ChatGPT, Gemini or Grok. Share a screenshot and tell her what users should be able to do on that screen. If you have no screenshot, paste the copy and she will review the words only.
 
+## What she can catch
+
+**First impressions**
+- A page that doesn't say what it is within five seconds
+- A headline that sounds nice and tells you nothing
+- Too many things shouting for attention at once
+- The most important thing on the screen not standing out
+
+**Buttons and links**
+- A main button that is hard to find
+- Two buttons that look equally important, so people don't know which to press
+- A button that doesn't say what happens when you press it, such as "Click here" or "Submit"
+- Something that looks like a button and isn't one
+- A "delete" or "cancel" button that looks the same as a harmless one
+
+**Words and pictures that disagree**
+- A headline that promises one thing and a button that offers another
+- An image that has nothing to do with the text next to it
+- A sentence that repeats what the button already says
+
+**Names and wording**
+- One thing called by three different names
+- The same action with a different verb on every screen
+- A menu label that doesn't match the title of the page it opens
+- A sentence that explains how the system works when people only need to know what they get
+- Words that try too hard, such as "Oops", "awesome" or "seamless"
+- Exclamation marks in a tool people use for work
+
+**Text that doesn't fit**
+- A label that is too long for its button and gets cut off
+- A single word left alone on its own line
+- A pop-up message that runs to three lines when it should be one
+- Text that looks too small or too faint to read comfortably
+
+**Layout**
+- Things that belong together sitting far apart
+- Unrelated things sitting so close that they look connected
+- A screen that feels like it belongs to a different product from the one before it
+
+**Places where people get stuck**
+- A form that asks for something and doesn't say why
+- An error message that says what went wrong and not what to do next
+- A screen with nothing on it yet, and no hint about how to start
+- A step where people have to guess what happens next
+
+**What she tells you about her own limits**
+- What a screenshot can't show her, such as what happens after a click or how the page looks on a phone
+- That anything about text size and contrast is judged by eye
+- That her score is her own judgment and says nothing about real users
+
 ## How I made it
 
 I wrote Dana for my workshops, where I teach teams how to work and write copy with AI. The teams use her in Gemini to check how clear the top of a homepage is, to flag confusing buttons and to get an overall design score. She comes as two files. The checklist decides what gets checked. The second file, which I call the soul, decides how a finding is said: what she notices first, what she ignores, the pressure she is under and one blind spot.
